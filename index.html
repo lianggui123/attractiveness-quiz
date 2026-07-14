@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="20题测试揭秘你在异性眼中的真实吸引力，看看别人到底怎么看你。" />
+  <title>你在异性眼中有多好看？</title>
+  <style>
+    :root {
+      --bg: #faf5f8;
+      --bg-card: #ffffff;
+      --text: #2d1a24;
+      --text-secondary: #8a6070;
+      --accent: #d94878;
+      --accent-light: #fce8f0;
+      --accent-dark: #b83060;
+      --border: #f0d8e2;
+      --shadow: rgba(217, 72, 120, 0.08);
+      --progress-bg: #f0d8e2;
+      --option-bg: #fdf5f8;
+      --option-border: #f0d8e2;
+      --option-hover: #fce8f0;
+      --option-selected: #d94878;
+      --option-selected-text: #ffffff;
+      --tag-bg: #fce8f0;
+      --tag-text: #d94878;
+      --gradient-start: #fdf2f6;
+      --gradient-end: #f5e6f0;
+    }
+    .dark {
+      --bg: #1a1216;
+      --bg-card: #251a20;
+      --text: #f5e6ec;
+      --text-secondary: #b8909f;
+      --accent: #f06090;
+      --accent-light: #3a1a25;
+      --accent-dark: #ff80a8;
+      --border: #3a2530;
+      --shadow: rgba(0,0,0,0.3);
+      --progress-bg: #3a2530;
+      --option-bg: #2a1a20;
+      --option-border: #3a2530;
+      --option-hover: #3a1a25;
+      --option-selected: #f06090;
+      --option-selected-text: #1a1216;
+      --tag-bg: #3a1a25;
+      --tag-text: #f06090;
+      --gradient-start: #1a1216;
+      --gradient-end: #201520;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end));color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+    .theme-toggle{position:fixed;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:100;transition:all .3s;box-shadow:0 2px 8px var(--shadow)}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+    .container{max-width:480px;margin:0 auto;padding:20px 16px;min-height:100vh}
+    .landing{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90vh;text-align:center;animation:fadeIn .6s ease}
+    .landing-icon{font-size:64px;margin-bottom:20px;animation:float 3s ease-in-out infinite}
+    .landing-title{font-size:24px;font-weight:700;line-height:1.5;margin-bottom:8px}
+    .landing-subtitle{font-size:15px;color:var(--text-secondary);line-height:1.7;margin-bottom:32px;max-width:320px}
+    .landing-features{display:flex;gap:12px;margin-bottom:32px;flex-wrap:wrap;justify-content:center}
+    .landing-feature{padding:6px 14px;border-radius:20px;font-size:13px;background:var(--tag-bg);color:var(--tag-text);font-weight:500}
+    .landing-desc{font-size:14px;color:var(--text-secondary);line-height:2;margin-bottom:36px;max-width:320px;text-align:left}
+    .landing-desc p{margin-bottom:4px}
+    .btn-start{width:100%;max-width:320px;padding:16px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;font-size:17px;font-weight:600;cursor:pointer;transition:all .3s;box-shadow:0 4px 16px rgba(217,72,120,.3);letter-spacing:1px}
+    .btn-start:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(217,72,120,.4)}
+    .btn-start:active{transform:translateY(0)}
+    .landing-disclaimer{margin-top:24px;font-size:12px;color:var(--text-secondary);opacity:.6;line-height:1.6;max-width:320px}
+    .quiz{display:none;flex-direction:column;min-height:90vh}
+    .quiz.active{display:flex;animation:fadeIn .4s ease}
+    .progress-bar{width:100%;height:4px;background:var(--progress-bg);border-radius:2px;margin-bottom:32px;overflow:hidden}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-dark));border-radius:2px;transition:width .4s ease}
+    .progress-text{font-size:13px;color:var(--text-secondary);margin-bottom:12px;font-weight:500}
+    .question-card{flex:1;display:flex;flex-direction:column}
+    .question-text{font-size:18px;font-weight:600;line-height:1.7;margin-bottom:28px}
+    .options{display:flex;flex-direction:column;gap:12px}
+    .option{padding:16px 18px;border-radius:14px;border:1.5px solid var(--option-border);background:var(--option-bg);color:var(--text);font-size:15px;line-height:1.6;cursor:pointer;transition:all .25s ease;text-align:left}
+    .option:hover{border-color:var(--accent);background:var(--option-hover);transform:translateX(4px)}
+    .option:active{transform:translateX(2px) scale(.99)}
+    .option.selected{border-color:var(--option-selected);background:var(--option-selected);color:var(--option-selected-text);font-weight:500}
+    .loading{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:90vh;text-align:center}
+    .loading.active{display:flex;animation:fadeIn .5s ease}
+    .loading-dots{display:flex;gap:8px;margin-bottom:32px}
+    .loading-dots span{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:bounce 1.4s ease-in-out infinite}
+    .loading-dots span:nth-child(2){animation-delay:.2s}
+    .loading-dots span:nth-child(3){animation-delay:.4s}
+    .loading-text{font-size:15px;color:var(--text-secondary);line-height:2}
+    .result{display:none;flex-direction:column}
+    .result.active{display:flex;animation:fadeIn .6s ease}
+    .result-header{text-align:center;margin-bottom:24px}
+    .result-icon{font-size:56px;margin-bottom:16px}
+    .result-type-label{display:inline-block;padding:6px 16px;border-radius:20px;background:var(--tag-bg);color:var(--tag-text);font-size:14px;font-weight:600;margin-bottom:12px}
+    .result-title{font-size:22px;font-weight:700;line-height:1.5;margin-bottom:8px}
+    .result-subtitle{font-size:14px;color:var(--text-secondary);line-height:1.6}
+    .result-card{background:var(--bg-card);border-radius:16px;padding:24px 20px;margin-bottom:16px;border:1px solid var(--border);box-shadow:0 2px 12px var(--shadow)}
+    .result-card-title{font-size:16px;font-weight:600;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+    .result-card p{font-size:14.5px;line-height:2;color:var(--text-secondary)}
+    .result-card p strong{color:var(--text);font-weight:600}
+    .result-highlight{background:var(--accent-light);border-radius:12px;padding:16px;margin-top:12px}
+    .result-highlight p{font-size:14px;color:var(--text)}
+    .result-blind-list{list-style:none;padding:0}
+    .result-blind-list li{padding:10px 16px;margin-bottom:8px;border-radius:10px;background:var(--option-bg);font-size:14px;line-height:1.7;color:var(--text-secondary);border-left:3px solid var(--accent)}
+    .result-advice-list{list-style:none;padding:0}
+    .result-advice-list li{padding:10px 0;border-bottom:1px solid var(--border);font-size:14.5px;line-height:1.7;color:var(--text-secondary);display:flex;gap:10px}
+    .result-advice-list li:last-child{border-bottom:none}
+    .result-advice-list li .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--tag-bg);color:var(--tag-text);font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px}
+    .result-quote{text-align:center;padding:32px 16px;margin-top:8px}
+    .result-quote p{font-size:16px;font-weight:600;color:var(--accent);line-height:1.8}
+    .result-quote .from{font-size:13px;color:var(--text-secondary);margin-top:8px;font-weight:400}
+    .btn-restart{width:100%;padding:14px;border:1.5px solid var(--border);border-radius:14px;background:var(--bg-card);color:var(--text-secondary);font-size:15px;cursor:pointer;transition:all .3s;margin-top:16px;margin-bottom:32px}
+    .btn-restart:hover{border-color:var(--accent);color:var(--accent)}
+    .result-disclaimer{text-align:center;font-size:12px;color:var(--text-secondary);opacity:.5;padding-bottom:32px}
+    .attract-bar{margin-top:16px}
+    .attract-bar-item{margin-bottom:12px}
+    .attract-bar-label{display:flex;justify-content:space-between;font-size:13px;color:var(--text-secondary);margin-bottom:4px}
+    .attract-bar-track{width:100%;height:8px;background:var(--progress-bg);border-radius:4px;overflow:hidden}
+    .attract-bar-fill{height:100%;border-radius:4px;transition:width 1s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes bounce{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+    @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .slide-up{animation:slideUp .5s ease forwards;opacity:0}
+    .slide-up:nth-child(2){animation-delay:.1s}
+    .slide-up:nth-child(3){animation-delay:.2s}
+    .slide-up:nth-child(4){animation-delay:.3s}
+    .slide-up:nth-child(5){animation-delay:.4s}
+    .slide-up:nth-child(6){animation-delay:.5s}
+    .slide-up:nth-child(7){animation-delay:.6s}
+    .slide-up:nth-child(8){animation-delay:.7s}
+  </style>
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()" title="切换亮色/暗色模式">🌙</button>
+<div class="container">
+
+<div class="landing" id="landing">
+  <div class="landing-icon">🪞</div>
+  <h1 class="landing-title">你在异性眼中<br>有多好看？</h1>
+  <p class="landing-subtitle">你眼中的自己 ≠ 别人眼中的你</p>
+  <div class="landing-features">
+    <span class="landing-feature">🔒 20道精选题</span>
+    <span class="landing-feature">🪞 4种吸引力类型</span>
+    <span class="landing-feature">📊 吸引力维度图</span>
+  </div>
+  <div class="landing-desc">
+    <p>你是不是也好奇：</p>
+    <p>别人第一次见你，是什么感觉？</p>
+    <p>你在异性眼里，到底算不算好看？</p>
+    <p>为什么有人觉得你很美，有人却无感？</p>
+    <p style="margin-top:12px">其实。好看这件事。</p>
+    <p>不是只有一种标准。</p>
+    <p>你的美。可能只是你自己还没看到。</p>
+  </div>
+  <button class="btn-start" onclick="startQuiz()">开始测试</button>
+  <p class="landing-disclaimer">本测试属于趣味探索内容，仅用于自我认知参考，审美无标准，你本来就很好看。</p>
+</div>
+
+<div class="quiz" id="quiz">
+  <div class="progress-text" id="progressText">1 / 20</div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:5%"></div></div>
+  <div class="question-card">
+    <div class="question-text" id="questionText"></div>
+    <div class="options" id="optionsContainer"></div>
+  </div>
+</div>
+
+<div class="loading" id="loading">
+  <div class="loading-dots"><span></span><span></span><span></span></div>
+  <div class="loading-text" id="loadingText">正在分析你的吸引力类型……</div>
+</div>
+
+<div class="result" id="result"></div>
+
+</div>
+<script>
+(function(){const t=localStorage.getItem('attract-quiz-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')})();
+function toggleTheme(){const d=document.documentElement.classList.toggle('dark');localStorage.setItem('attract-quiz-theme',d?'dark':'light');document.querySelector('.theme-toggle').textContent=d?'☀️':'🌙'}
+if(document.documentElement.classList.contains('dark'))document.querySelector('.theme-toggle').textContent='☀️';
+
+const questions=[
+{q:"别人第一次见你，通常的反应更接近？",options:[
+{text:"好像没什么特别反应，但后来会突然说\"你好好看\"",type:"slow"},
+{text:"会多看你几眼，或者主动搭话",type:"impact"},
+{text:"说不出具体哪里好看，但就是想靠近你",type:"vibe"},
+{text:"有点不敢看你，或者在你面前变紧张",type:"mystery"}
+]},
+{q:"你觉得自己最好看的时候是？",options:[
+{text:"安静做自己的事，没注意到别人的目光",type:"vibe"},
+{text:"精心打扮后走进一个场合",type:"impact"},
+{text:"和熟悉的人在一起笑的时候",type:"slow"},
+{text:"不说话、表情冷淡的时候",type:"mystery"}
+]},
+{q:"朋友怎么评价你的长相？",options:[
+{text:"\"你属于越看越好看的那种\"",type:"slow"},
+{text:"\"你一出场就很有存在感\"",type:"impact"},
+{text:"\"你有一种说不出来的吸引力\"",type:"vibe"},
+{text:"\"你看起来很高冷/很有距离感\"",type:"mystery"}
+]},
+{q:"你在人群中更常被谁注意到？",options:[
+{text:"和你相处过一段时间的人",type:"slow"},
+{text:"第一次见面的人",type:"impact"},
+{text:"和你有共同兴趣/气场的人",type:"vibe"},
+{text:"本身就比较自信、敢主动的人",type:"mystery"}
+]},
+{q:"你拍照更习惯？",options:[
+{text:"不太上相，但本人比照片好看",type:"slow"},
+{text:"照片很好看，很上镜",type:"impact"},
+{text:"随手拍比摆拍好看，自然最重要",type:"vibe"},
+{text:"不太喜欢拍照，觉得拍不出自己的感觉",type:"mystery"}
+]},
+{q:"你更喜欢自己的哪个部分？",options:[
+{text:"眼睛或笑容，有种温度",type:"slow"},
+{text:"五官或身材，很有辨识度",type:"impact"},
+{text:"说不上来，但别人总说你有\"感觉\"",type:"vibe"},
+{text:"气质，或者某种别人模仿不来的氛围",type:"mystery"}
+]},
+{q:"别人夸你好看时，你通常？",options:[
+{text:"有点意外，\"真的吗？\"",type:"slow"},
+{text:"开心，觉得自己确实不错",type:"impact"},
+{text:"礼貌接受，但不太理解具体好在哪",type:"vibe"},
+{text:"不太信，觉得对方只是客套",type:"mystery"}
+]},
+{q:"你更在意谁觉得你好看？",options:[
+{text:"熟悉的人，陌生人的评价无所谓",type:"slow"},
+{text:"所有人的目光，你享受被注视",type:"impact"},
+{text:"和你气场相合的人",type:"vibe"},
+{text:"你在意的那个人",type:"mystery"}
+]},
+{q:"你觉得自己的好看被低估了吗？",options:[
+{text:"是的，很多人没真正看懂我",type:"slow"},
+{text:"没有，我觉得我的好看很明显",type:"impact"},
+{text:"不确定，好看这件事见仁见智吧",type:"vibe"},
+{text:"可能吧，但我不太想展示给所有人",type:"mystery"}
+]},
+{q:"你在异性面前的状态更接近？",options:[
+{text:"一开始放不开，熟了以后很有魅力",type:"slow"},
+{text:"自然大方，不会刻意",type:"impact"},
+{text:"有一种让人放松的舒服感",type:"vibe"},
+{text:"看起来不在意，但对方会很紧张",type:"mystery"}
+]},
+{q:"你觉得\"好看\"最重要的是？",options:[
+{text:"温度和亲和力",type:"slow"},
+{text:"辨识度和冲击力",type:"impact"},
+{text:"氛围感和整体感觉",type:"vibe"},
+{text:"距离感和神秘感",type:"mystery"}
+]},
+{q:"如果让你选一种花代表自己？",options:[
+{text:"雏菊 — 简单但越看越喜欢",type:"slow"},
+{text:"红玫瑰 — 一眼就惊艳",type:"impact"},
+{text:"薰衣草 — 不张扬但让人上头",type:"vibe"},
+{text:"黑色郁金香 — 罕见而迷人",type:"mystery"}
+]},
+{q:"你有没有被说过\"你比照片好看很多\"？",options:[
+{text:"经常，几乎每个人都这么说",type:"slow"},
+{text:"偶尔，照片和本人差不多",type:"impact"},
+{text:"有人说，但我自己没觉得",type:"vibe"},
+{text:"很少，因为我不怎么发照片",type:"mystery"}
+]},
+{q:"你觉得异性会被你的什么吸引？",options:[
+{text:"真诚和温暖",type:"slow"},
+{text:"自信和外貌",type:"impact"},
+{text:"和你待在一起的舒服感",type:"vibe"},
+{text:"想靠近又不敢靠近的那种感觉",type:"mystery"}
+]},
+{q:"你在社交场合更接近哪种？",options:[
+{text:"不会主动社交，但别人会慢慢靠近你",type:"slow"},
+{text:"很容易成为焦点",type:"impact"},
+{text:"不是最亮的那个，但总有几个人围着你",type:"vibe"},
+{text:"看起来不合群，但总有人偷偷看你",type:"mystery"}
+]},
+{q:"你觉得自己的好看属于哪种？",options:[
+{text:"耐看型 — 第一眼普通，第二眼开始上头",type:"slow"},
+{text:"惊艳型 — 第一眼就好看",type:"impact"},
+{text:"氛围型 — 不是五官好看，是整体有感觉",type:"vibe"},
+{text:"距离型 — 不是所有人都觉得好看，但喜欢的会疯狂喜欢",type:"mystery"}
+]},
+{q:"你更讨厌听到哪句话？",options:[
+{text:"\"你长得还行吧\" — 你觉得他们根本没看懂",type:"slow"},
+{text:"\"你今天怎么没化妆\" — 你觉得你的好看不该只靠妆",type:"impact"},
+{text:"\"你好看但是...没什么特点\" — 你觉得他们只看到了表面",type:"vibe"},
+{text:"\"你看起来不好接近\" — 你觉得他们只看到了你的保护壳",type:"mystery"}
+]},
+{q:"如果有人说你不好看，你会？",options:[
+{text:"有点受伤，但心里知道对方只是不了解你",type:"slow"},
+{text:"不太在意，你知道自己好看",type:"impact"},
+{text:"无所谓，审美本来就很主观",type:"vibe"},
+{text:"无所谓，你又不是给所有人看的",type:"mystery"}
+]},
+{q:"你身边喜欢你的人，通常是？",options:[
+{text:"和你相处了很久才心动的",type:"slow"},
+{text:"一见钟情型的",type:"impact"},
+{text:"被你的\"感觉\"吸引的",type:"vibe"},
+{text:"又想靠近又害怕的那种",type:"mystery"}
+]},
+{q:"做完这个测试，你最想得到的答案是？",options:[
+{text:"我是不是比我想象的更好看",type:"slow"},
+{text:"我在别人眼里到底是什么感觉",type:"impact"},
+{text:"我的吸引力到底来自哪里",type:"vibe"},
+{text:"为什么总有人对我想靠近又不敢",type:"mystery"}
+]}
+];
+
+const results={
+slow:{
+icon:"🌙",
+label:"越看越好看型",
+title:"你是那种\n第一眼不炸，第二眼上头的人",
+subtitle:"你的好看需要时间。但一旦被看见，就再也忘不掉。",
+scores:{first:40,vibe:65,mystery:50,detail:88},
+core:`
+<p>你有没有发现：</p>
+<p>很少有人第一次见面就夸你好看。</p>
+<p>但和你相处一段时间后。</p>
+<p>他们突然有一天会说：<strong>"你怎么越看越好看？"</strong></p>
+<p>这不是安慰你。这是真的。</p>
+<p>你的好看，藏在细节里。藏在表情的微妙变化里。藏在你笑起来弯弯的眼睛里。藏在你认真做事时专注的侧脸里。</p>
+<p>照片拍不出你的好看。因为你的美是<strong>动态的</strong>。是活生生的。是需要用眼睛去感受的。</p>
+<p>你不是那种一眼惊艳的人。但你是那种<strong>一旦被看见，就再也替代不了</strong>的人。</p>
+`,
+pattern:`
+<p>你在异性眼里的状态：</p>
+<p>1. 第一次见面：对方可能没什么特别感觉。</p>
+<p>2. 接触几次后：对方开始注意到你的细节——睫毛、笑纹、说话的语气。</p>
+<p>3. 熟了以后：对方突然发现你好好看，而且越看越好看。</p>
+<p>4. 最后：对方觉得你是<strong>最耐看的那种人</strong>，根本看不腻。</p>
+<div class="result-highlight">
+<p>你有没有想过：<strong>你的好看不是不够明显，而是需要有人愿意停下来慢慢看？</strong></p>
+</div>
+`,
+blindspot:[
+"总觉得\"自己不上相\"就等于\"不好看\" — 你只是动态美，照片捕捉不了",
+"拿自己和一眼惊艳的人比 — 你的赛道不是冲击力，是持久力",
+"低估自己的吸引力 — 喜欢你的人比你以为的多得多"
+],
+advice:[
+"接受\"越看越好看\"这个设定 — 这是最高级的吸引力类型，因为不会腻",
+"多发日常动态而不是精修照 — 你在自然状态下的好看远超摆拍",
+"给彼此时间 — 你不是第一眼美女/帅哥，但你是最后一眼还在看的那种",
+"别再纠结\"为什么没人一见钟情\" — 他们只是需要再多看你一眼"
+],
+quote:"你的好看不需要第一眼就赢，你赢在最后一眼还看不够。",
+quoteFrom:"给越看越好看型的你"
+},
+impact:{
+icon:"⚡",
+label:"一眼惊艳型",
+title:"你走进任何场合\n都有人忍不住看你",
+subtitle:"你的好看是直接冲击型的，不需要任何人去\"发现\"。它自己会说话。",
+scores:{first:95,vibe:70,mystery:55,detail:60},
+core:`
+<p>你是不是经常发现：</p>
+<p>走进一个新场合，总有人看你。</p>
+<p>第一次见面的人，会对你格外热情。</p>
+<p>你不用做什么，就是站在那里。</p>
+<p><strong>别人就已经注意到你了。</strong></p>
+<p>你的好看是显性的。是直接的。是不需要解释的。</p>
+<p>五官有辨识度。气质有存在感。外形有冲击力。</p>
+<p>你不是"长得还行"那一类。你是<strong>"人群中一眼就能看到"</strong>的那一种。</p>
+<p>但这种好看也有代价：<strong>别人容易被你的外表吸引，却忘了去了解真正的你。</strong></p>
+`,
+pattern:`
+<p>你在异性眼里的状态：</p>
+<p>1. 第一次见面：对方的眼睛会不自觉地看向你。</p>
+<p>2. 初步接触：对方会对你格外主动和热情。</p>
+<p>3. 熟悉之后：对方可能只停留在"你好好看"，忽略你的内在。</p>
+<p>4. 最后：你会发现，被看见容易，被看懂很难。</p>
+<div class="result-highlight">
+<p>你有没有想过：<strong>你的好看让很多人不敢靠近？他们觉得你"一定有对象"或"一定看不上我"。</strong></p>
+</div>
+`,
+blindspot:[
+"以为别人对你好是因为你有趣 — 其实很多只是因为你好看",
+"被\"好看\"标签困住 — 别人忽略你的才华、能力和深度",
+"有时候分不清对方是喜欢你还是喜欢你的脸"
+],
+advice:[
+"别只用外表打开局面 — 让别人看到你的内在，才能留下真正喜欢你的人",
+"接受\"好看是优势\"这件事 — 不要为了证明自己不只是好看而否定自己的美",
+"筛选对你好的人 — 分清谁是真心，谁只是被外表吸引",
+"偶尔卸下精致 — 你素颜随便穿的样子，可能比盛装更让人心动"
+],
+quote:"你的好看已经赢了第一步，接下来让别人赢在了解你。",
+quoteFrom:"给一眼惊艳型的你"
+},
+vibe:{
+icon:"🫧",
+label:"氛围感型",
+title:"别人说不出你哪里好看\n但就是想一直待在你身边",
+subtitle:"你的吸引力不在五官，在感觉。和你在一起，会让人莫名地安心、放松、上瘾。",
+scores:{first:55,vibe:92,mystery:60,detail:50},
+core:`
+<p>你有没有遇到过这种事：</p>
+<p>别人说不清你到底哪里好看。</p>
+<p>但就是——想靠近你。想和你待在一起。</p>
+<p>想闻你身上的味道。想听你说话。</p>
+<p>这不是喜欢那么简单。<strong>这是氛围感。</strong></p>
+<p>氛围感型的人，五官不一定最精致。但整体的"感觉"是致命的。</p>
+<p>你的声音、你的气味、你走路的姿势、你笑起来的弧度、你安静时的呼吸感。</p>
+<p>这些东西组合在一起，形成了一种<strong>让人上瘾的场</strong>。</p>
+<p>别人不是因为你的脸喜欢你。是因为<strong>和你待在一起的感觉</strong>喜欢你。</p>
+`,
+pattern:`
+<p>你在异性眼里的状态：</p>
+<p>1. 第一次见面：对方可能不会特别注意到你。</p>
+<p>2. 接触几次：对方开始觉得和你在一起"很舒服"。</p>
+<p>3. 熟悉以后：对方发现自己离不开你的"感觉"了。</p>
+<p>4. 最后：对方说不清喜欢你什么，但就是离不开你。</p>
+<div class="result-highlight">
+<p>你有没有想过：<strong>你的好看是"闻到才知道香"型的？不是不够明显，是它的载体不是眼睛，是感受。</strong></p>
+</div>
+`,
+blindspot:[
+"觉得\"说不出哪里好看\"就是不够好看 — 恰恰相反，这是最高级的好看",
+"和别人比五官比身材 — 你比的不是同一个赛道",
+"忽略了自己的气味、声音、姿态 — 这些才是你的杀手锏"
+],
+advice:[
+"相信\"感觉\"的力量 — 氛围感是最持久的吸引力，因为它走心不走眼",
+"保护好你的\"场\" — 你的好状态比你的妆容重要一百倍",
+"别纠结\"到底哪里好看\" — 你整体的感觉就是答案",
+"适合近距离接触 — 你的好看在约会、相处、日常中才能完全释放"
+],
+quote:"你的好看不是用来看的，是用来感受的。",
+quoteFrom:"给氛围感型的你"
+},
+mystery:{
+icon:"🪐",
+label:"高冷距离型",
+title:"你不说话的时候\n有人已经为你心跳加速了",
+subtitle:"你的好看是一种\"想靠近又不敢\"的吸引力。越难得到，越让人上头。",
+scores:{first:70,vibe:75,mystery:93,detail:45},
+core:`
+<p>你是不是经常发现：</p>
+<p>有人偷偷看你，但一和你对视就躲开。</p>
+<p>有人在你面前突然变紧张。</p>
+<p>有人说你\"看起来好高冷\"。</p>
+<p>但你明明什么都没做啊。</p>
+<p><strong>这就是距离型好看的杀伤力。</strong></p>
+<p>你的吸引力来自一种矛盾：看起来很难靠近，但又让人很想靠近。</p>
+<p>你的冷淡感、你的不迎合、你的不主动、你的表情克制。</p>
+<p>这些在别人眼里，不是冷漠。<strong>是神秘。是高级。是让人疯狂想破解的密码。</strong></p>
+<p>喜欢你的人，会非常非常喜欢。因为对他们来说，你的一个微笑都是稀有的奖赏。</p>
+`,
+pattern:`
+<p>你在异性眼里的状态：</p>
+<p>1. 第一次见面：对方觉得你不好接近，但又忍不住多看。</p>
+<p>2. 观察阶段：对方开始研究你，想搞懂你到底在想什么。</p>
+<p>3. 接触后：一旦你展现一点点温柔，对方会疯狂心动。</p>
+<p>4. 最后：对方对你的喜欢，远超你的想象。</p>
+<div class="result-highlight">
+<p>你有没有想过：<strong>你觉得\"没人喜欢我\"，其实是有很多人喜欢，只是不敢说？</strong></p>
+</div>
+`,
+blindspot:[
+"把\"别人不敢靠近\"当成\"别人不喜欢我\" — 他们是怕你，不是对你无感",
+"以为冷淡=没魅力 — 你的冷淡本身就是最大的魅力",
+"觉得自己\"不讨喜\" — 你不是不讨喜，你是不讨所有人喜，但喜欢你的人会很上头"
+],
+advice:[
+"偶尔释放信号 — 你不需要变热情，一个微笑或一句关心就足以让对方疯狂",
+"接受\"你的好看需要勇气去发现\" — 喜欢你的人都是勇士",
+"不要为了合群而降低你的\"距离感\" — 这正是你最独特的地方",
+"相信喜欢你的人比你想象的多 — 他们只是还在鼓起勇气的路上"
+],
+quote:"你不缺喜欢你的人，你只是缺一个敢跟你说的人。",
+quoteFrom:"给高冷距离型的你"
+}
+};
+
+let currentQuestion=0;
+let scores={slow:0,impact:0,vibe:0,mystery:0};
+
+function startQuiz(){
+  currentQuestion=0;
+  scores={slow:0,impact:0,vibe:0,mystery:0};
+  document.getElementById('landing').style.display='none';
+  document.getElementById('quiz').classList.add('active');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q=questions[currentQuestion];
+  document.getElementById('progressText').textContent=`${currentQuestion+1} / ${questions.length}`;
+  document.getElementById('progressFill').style.width=`${((currentQuestion+1)/questions.length)*100}%`;
+  document.getElementById('questionText').textContent=q.q;
+  const c=document.getElementById('optionsContainer');
+  c.innerHTML='';
+  q.options.forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.className='option';
+    btn.textContent=opt.text;
+    btn.addEventListener('click',()=>selectOption(opt.type,btn));
+    c.appendChild(btn);
+  });
+  document.getElementById('questionText').style.animation='none';
+  document.getElementById('questionText').offsetHeight;
+  document.getElementById('questionText').style.animation='fadeIn .3s ease';
+}
+
+function selectOption(type,btn){
+  btn.classList.add('selected');
+  document.querySelectorAll('.option').forEach(b=>{b.style.pointerEvents='none'});
+  scores[type]++;
+  setTimeout(()=>{
+    currentQuestion++;
+    if(currentQuestion<questions.length)renderQuestion();
+    else showLoading();
+  },400);
+}
+
+function showLoading(){
+  document.getElementById('quiz').classList.remove('active');
+  document.getElementById('loading').classList.add('active');
+  const texts=['正在分析你的吸引力类型……','正在识别你的魅力维度……','正在计算你在异性眼中的吸引力指数……','正在生成你的好看诊断报告……'];
+  let i=0;
+  const textEl=document.getElementById('loadingText');
+  const interval=setInterval(()=>{
+    i++;
+    if(i<texts.length){textEl.style.animation='none';textEl.offsetHeight;textEl.textContent=texts[i];textEl.style.animation='fadeIn .4s ease'}
+    else{clearInterval(interval);showResult()}
+  },800);
+}
+
+function showResult(){
+  document.getElementById('loading').classList.remove('active');
+  let maxType='slow',maxScore=0;
+  for(const[t,s]of Object.entries(scores)){if(s>maxScore){maxScore=s;maxType=t}}
+  const r=results[maxType];
+  const el=document.getElementById('result');
+  const sc=r.scores;
+  const barsHtml=`
+    <div class="attract-bar">
+      <div class="attract-bar-item"><div class="attract-bar-label"><span>第一眼冲击力</span><span>${sc.first}%</span></div><div class="attract-bar-track"><div class="attract-bar-fill" style="width:0%;background:linear-gradient(90deg,#d94878,#b83060)" data-width="${sc.first}%"></div></div></div>
+      <div class="attract-bar-item"><div class="attract-bar-label"><span>氛围感指数</span><span>${sc.vibe}%</span></div><div class="attract-bar-track"><div class="attract-bar-fill" style="width:0%;background:linear-gradient(90deg,#d94878,#b83060)" data-width="${sc.vibe}%"></div></div></div>
+      <div class="attract-bar-item"><div class="attract-bar-label"><span>神秘距离感</span><span>${sc.mystery}%</span></div><div class="attract-bar-track"><div class="attract-bar-fill" style="width:0%;background:linear-gradient(90deg,#d94878,#b83060)" data-width="${sc.mystery}%"></div></div></div>
+      <div class="attract-bar-item"><div class="attract-bar-label"><span>细节耐看度</span><span>${sc.detail}%</span></div><div class="attract-bar-track"><div class="attract-bar-fill" style="width:0%;background:linear-gradient(90deg,#d94878,#b83060)" data-width="${sc.detail}%"></div></div></div>
+    </div>
+  `;
+  el.innerHTML=`
+    <div class="result-header slide-up">
+      <div class="result-icon">${r.icon}</div>
+      <div class="result-type-label">${r.label}</div>
+      <h2 class="result-title">${r.title.replace(/\\n/g,'<br>')}</h2>
+      <p class="result-subtitle">${r.subtitle}</p>
+    </div>
+    <div class="result-card slide-up">
+      <div class="result-card-title">🔍 你的吸引力类型</div>
+      ${r.core}
+    </div>
+    <div class="result-card slide-up">
+      <div class="result-card-title">🪞 你在异性眼中</div>
+      ${r.pattern}
+    </div>
+    <div class="result-card slide-up">
+      <div class="result-card-title">📊 你的吸引力维度</div>
+      ${barsHtml}
+    </div>
+    <div class="result-card slide-up">
+      <div class="result-card-title">⚠️ 你可能低估了什么</div>
+      <ul class="result-blind-list">${r.blindspot.map(b=>`<li>${b}</li>`).join('')}</ul>
+    </div>
+    <div class="result-card slide-up">
+      <div class="result-card-title">💡 你可以试试</div>
+      <ul class="result-advice-list">${r.advice.map((a,i)=>`<li><span class="num">${i+1}</span><span>${a}</span></li>`).join('')}</ul>
+    </div>
+    <div class="result-quote slide-up">
+      <p>${r.quote}</p>
+      <div class="from">— ${r.quoteFrom}</div>
+    </div>
+    <button class="btn-restart slide-up" onclick="restart()">🔄 重新测试</button>
+    <p class="result-disclaimer slide-up">本测试属于趣味探索内容，审美无标准，你本来就很好看。</p>
+  `;
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Animate bars
+  setTimeout(()=>{
+    document.querySelectorAll('.attract-bar-fill').forEach(bar=>{
+      bar.style.width=bar.getAttribute('data-width');
+    });
+  },300);
+}
+
+function restart(){
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('result').innerHTML='';
+  document.getElementById('landing').style.display='flex';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
